@@ -18,4 +18,11 @@ public class ProductClient {
                 .retrieve()
                 .body(ProductDto.class);
     }
+
+    public void release(Long productId, int quantity) {
+        productRestClient.post()
+                .uri("/api/products/{id}/release?quantity={quantity}", productId, quantity)
+                .retrieve()
+                .toBodilessEntity();
+    }
 }

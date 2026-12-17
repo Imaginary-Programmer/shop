@@ -28,4 +28,10 @@ public class ProductController {
                                           @RequestParam(name = "quantity") Integer quantity) {
         return ResponseEntity.ok(productService.reserve(id, quantity));
     }
+
+    @PostMapping(value = "/{id}/release")
+    public ResponseEntity<Product> release(@PathVariable(name = "id") Long id,
+                                           @RequestParam(name = "quantity") Integer quantity) {
+        return ResponseEntity.ok(productService.release(id, quantity));
+    }
 }

@@ -21,13 +21,13 @@ public class Order {
     @Column(nullable = false)
     private Long productId;
 
-    @Column(nullable = false)
+    @Column
     private String productName;
 
     @Column(nullable = false)
     private Integer quantity;
 
-    @Column(nullable = false, precision = 10, scale = 2)
+    @Column(precision = 10, scale = 2)
     private BigDecimal totalPrice;
 
     @Column(nullable = false)

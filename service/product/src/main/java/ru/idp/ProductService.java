@@ -28,11 +28,26 @@ public class ProductService {
             throw new IllegalArgumentException("Id продукта должно быть указано");
         if (quantity == null || quantity <= 0)
             throw new IllegalArgumentException("Количество должно быть больше 0");
+
         Product product = get(id);
-        Integer stock = product.getStock();
-        if (stock < quantity)
+        if (product.getStock() < quantity)
             throw new UnprocessedQuantityException("Запрашиваемое количество для резервирования больше, чем есть в запасах");
-        product.setStock(stock - quantity);
+        product.setStock(product.getStock() - quantity);
+        return product;
+    }
+
+    /**
+     * Компенсация
+     */
+    @Transactional
+    public Product release(Long id, Integer quantity) {
+        if (id == null)
+            throw new IllegalArgumentException("Id продукта должно быть указано");
+        if (quantity == null || quantity <= 0)
+            throw new IllegalArgumentException("Количество должно быть больше 0");
+
+        Product product = get(id);
+        product.setStock(product.getStock() + quantity);
         return product;
     }
 }
