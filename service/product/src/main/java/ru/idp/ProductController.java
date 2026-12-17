@@ -1,7 +1,6 @@
 package ru.idp;
 
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -12,21 +11,21 @@ import java.util.List;
 public class ProductController {
 
     @Autowired
-    ProductService pService;
+    ProductService productService;
 
     @GetMapping
     public ResponseEntity<List<Product>> list() {
-        return new ResponseEntity<>(pService.list(), HttpStatus.OK);
+        return ResponseEntity.ok(productService.list());
     }
 
     @GetMapping(value = "/{id}")
     public ResponseEntity<Product> get(@PathVariable(name = "id") Long id) {
-        return new ResponseEntity<>(pService.get(id), HttpStatus.OK);
+        return ResponseEntity.ok(productService.get(id));
     }
 
     @PostMapping(value = "/{id}/reserve")
-    public ResponseEntity<Product> get(@PathVariable(name = "id") Long id,
-                                          @RequestParam(name = "quantity", defaultValue = "1") int quantity) {
-        return new ResponseEntity<>(pService.reserve(id, quantity), HttpStatus.OK);
+    public ResponseEntity<Product> reserve(@PathVariable(name = "id") Long id,
+                                          @RequestParam(name = "quantity") Integer quantity) {
+        return ResponseEntity.ok(productService.reserve(id, quantity));
     }
 }

@@ -16,3 +16,5 @@ spring:
 clients:
   product:
     url: ${PRODUCT_SERVICE_URL:http://localhost:8081}
+  notify:
+    url: ${NOTIFY_SERVICE_URL:http://localhost:8083}

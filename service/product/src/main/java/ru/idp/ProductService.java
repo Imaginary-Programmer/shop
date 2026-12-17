@@ -23,10 +23,15 @@ public class ProductService {
     }
 
     @Transactional
-    public Product reserve(Long id, int quantity) {
+    public Product reserve(Long id, Integer quantity) {
+        if (id == null)
+            throw new IllegalArgumentException("Id продукта должно быть указано");
+        if (quantity == null || quantity <= 0)
+            throw new IllegalArgumentException("Количество должно быть больше 0");
         Product product = get(id);
         Integer stock = product.getStock();
-        if (stock < quantity) throw new UnprocessedQuantityException("Запрашиваемое количество для резервирования больше, чем есть в запасах");
+        if (stock < quantity)
+            throw new UnprocessedQuantityException("Запрашиваемое количество для резервирования больше, чем есть в запасах");
         product.setStock(stock - quantity);
         return product;
     }

@@ -13,6 +13,15 @@ public class RestClientConfig {
 
     @Bean
     public RestClient productRestClient(@Value("${clients.product.url}") String baseUrl) {
+        return buildClient(baseUrl);
+    }
+
+    @Bean
+    public RestClient notifyRestClient(@Value("${clients.notify.url}") String baseUrl) {
+        return buildClient(baseUrl);
+    }
+
+    private RestClient buildClient(String baseUrl) {
         SimpleClientHttpRequestFactory factory = new SimpleClientHttpRequestFactory();
         factory.setConnectTimeout(Duration.ofSeconds(3));
         factory.setReadTimeout(Duration.ofSeconds(3));

@@ -1,6 +1,6 @@
 package ru.idp;
 
 public enum Status {
-    PROGRESS,
-    DONE
+    PRODUCT_RESERVED,
+    BUYER_NOTIFIED
 }

@@ -16,17 +16,16 @@ public class OrderController {
 
     @GetMapping
     public ResponseEntity<List<Order>> list() {
-        return new ResponseEntity<>(orderService.list(), HttpStatus.OK);
+        return ResponseEntity.ok(orderService.list());
     }
 
     @GetMapping(value = "/{id}")
     public ResponseEntity<Order> get(@PathVariable(name = "id") Long id) {
-        return new ResponseEntity<>(orderService.get(id), HttpStatus.OK);
+        return ResponseEntity.ok(orderService.get(id));
     }
 
     @PostMapping
-    public ResponseEntity<Order> create(@RequestParam(name = "productId") Long productId,
-                                        @RequestParam(name = "quantity") Integer quantity ) {
-        return new ResponseEntity<>(orderService.create(productId, quantity), HttpStatus.OK);
+    public ResponseEntity<Order> create(@RequestBody CreateOrderRequest request) {
+        return ResponseEntity.status(HttpStatus.CREATED).body(orderService.create(request));
     }
 }

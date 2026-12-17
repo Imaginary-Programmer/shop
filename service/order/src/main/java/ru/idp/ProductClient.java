@@ -1,6 +1,7 @@
 package ru.idp;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.stereotype.Component;
 import org.springframework.web.client.RestClient;
 
@@ -8,7 +9,8 @@ import org.springframework.web.client.RestClient;
 public class ProductClient {
 
     @Autowired
-    private RestClient productRestClient ;
+    @Qualifier("productRestClient")
+    private RestClient productRestClient;
 
     public ProductDto reserve(Long productId, int quantity) {
         return productRestClient.post()

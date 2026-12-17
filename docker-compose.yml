@@ -1,5 +1,6 @@
 services:
   product-db:
+    container_name: product-db
     image: postgres:16
     environment:
       POSTGRES_DB: product_db
@@ -14,6 +15,7 @@ services:
       retries: 10
 
   product-service:
+    container_name: product-service
     build:
       context: .
       dockerfile: service/product/Dockerfile
@@ -28,6 +30,7 @@ services:
     restart: unless-stopped
 
   order-db:
+    container_name: order-db
     image: postgres:16
     environment:
       POSTGRES_DB: order_db
@@ -42,6 +45,7 @@ services:
       retries: 10
 
   order-service:
+    container_name: order-service
     build:
       context: .
       dockerfile: service/order/Dockerfile
@@ -50,14 +54,48 @@ services:
       DB_USER: shop
       DB_PASSWORD: shop
       PRODUCT_SERVICE_URL: http://product-service:8081
+      NOTIFY_SERVICE_URL: http://notify-service:8083
     ports: [ "8082:8082" ]
     depends_on:
       order-db:
         condition: service_healthy
       product-service:
         condition: service_started
+      notify-service:
+        condition: service_started
+    restart: unless-stopped
+
+  notify-db:
+    container_name: notify-db
+    image: postgres:16
+    environment:
+      POSTGRES_DB: notify_db
+      POSTGRES_USER: shop
+      POSTGRES_PASSWORD: shop
+    ports: [ "5435:5432" ]
+    volumes: [ notify-data:/var/lib/postgresql/data ]
+    healthcheck:
+      test: [ "CMD-SHELL", "pg_isready -U shop -d notify_db" ]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  notify-service:
+    container_name: notify-service
+    build:
+      context: .
+      dockerfile: service/notify/Dockerfile
+    environment:
+      DB_URL: jdbc:postgresql://notify-db:5432/notify_db
+      DB_USER: shop
+      DB_PASSWORD: shop
+    ports: [ "8083:8083" ]
+    depends_on:
+      notify-db:
+        condition: service_healthy
     restart: unless-stopped
 
 volumes:
   product-data: {}
   order-data: {}
+  notify-data: {}
