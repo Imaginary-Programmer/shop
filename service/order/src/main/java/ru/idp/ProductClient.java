@@ -1,0 +1,19 @@
+package ru.idp;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Component;
+import org.springframework.web.client.RestClient;
+
+@Component
+public class ProductClient {
+
+    @Autowired
+    private RestClient productRestClient ;
+
+    public ProductDto reserve(Long productId, int quantity) {
+        return productRestClient.post()
+                .uri("/api/products/{id}/reserve?quantity={quantity}", productId, quantity)
+                .retrieve()
+                .body(ProductDto.class);
+    }
+}
