@@ -31,6 +31,11 @@ public class GlobalExceptionHandler {
         return ResponseEntity.status(HttpStatus.SERVICE_UNAVAILABLE).body("Каталог недоступен");
     }
 
+    @ExceptionHandler(ProductUnavailableException.class)
+    public ResponseEntity<String> productUnavailableByCircuitBreaker(ProductUnavailableException ex) {
+        return ResponseEntity.status(HttpStatus.SERVICE_UNAVAILABLE).body(ex.getMessage());
+    }
+
     @ExceptionHandler(NotifyFailedException.class)
     public ResponseEntity<String> notifyFailed(NotifyFailedException ex) {
         return ResponseEntity.status(HttpStatus.SERVICE_UNAVAILABLE).body(ex.getMessage());
