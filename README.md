@@ -32,3 +32,5 @@ for /L %i in (1,1,5) do curl.exe -s -w "\n--- HTTP %{http_code} | time = %{time_
 docker compose unpause product-service
 curl.exe -s -w "\n--- HTTP %{http_code} | time = %{time_total}s\n" -X POST localhost:8082/api/orders -H "Content-Type: application/json" --data-binary "@order.json"
 ```
+# 4 CQRS
+Разделили обработку запросов на чтение (query) и другие(command), изменяющие данные.
