@@ -21,7 +21,11 @@ docker compose start notify-service
 curl.exe localhost:8083/api/notifications
 ```
 ## С введением саги
-Компенсация, ознакомиться можно в [OrderSagaOrchestrator.java](service/order/src/main/java/ru/idp/OrderSagaOrchestrator.java)
+Компенсация, ознакомиться можно в [OrderSagaOrchestrator.java](service/order/src/main/java/ru/idp/saga/OrderSagaOrchestrator.java)  
+Дополнительно можно посмотреть логи:  
+```cmd
+curl.exe localhost:8082/api/orders/<id>/saga-log
+```
 
 # 3 Circuit Breaker
 ## Каждый раз ждем 3 сек (до таймауте) при обращении к другому сервису, когда тот "молчит"
@@ -34,3 +38,13 @@ curl.exe -s -w "\n--- HTTP %{http_code} | time = %{time_total}s\n" -X POST local
 ```
 # 4 CQRS
 Разделили обработку запросов на чтение (query) и другие(command), изменяющие данные.
+# 4 Service Discovery
+Реализуется и так встроенным DNS-сервером Docker Compose
+```cmd
+docker network inspect shop_default --format "{{range .Containers}}{{.Name}} {{.IPv4Address}}{{println}}{{end}}"
+docker compose exec -T order-service getent hosts notify-service
+docker compose stop notify-service
+docker compose exec -T order-service getent hosts notify-service
+docker compose start notify-service
+docker compose exec -T order-service getent hosts notify-service
+```

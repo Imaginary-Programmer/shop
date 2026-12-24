@@ -1,4 +1,4 @@
-package ru.idp;
+package ru.idp.domain;
 
 import org.springframework.data.jpa.repository.JpaRepository;
 

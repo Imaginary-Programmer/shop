@@ -1,4 +1,4 @@
-package ru.idp;
+package ru.idp.domain;
 
 import jakarta.persistence.*;
 import lombok.*;
@@ -29,10 +29,6 @@ public class Order {
 
     @Column(precision = 10, scale = 2)
     private BigDecimal totalPrice;
-
-    @Column(nullable = false)
-    @Enumerated(EnumType.STRING)
-    private Status status;
 
     @Column(nullable = false)
     private LocalDateTime createdAt;

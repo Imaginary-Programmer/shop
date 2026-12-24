@@ -1,4 +1,4 @@
-package ru.idp;
+package ru.idp.web;
 
 import jakarta.persistence.EntityNotFoundException;
 import org.springframework.http.HttpStatus;
@@ -7,6 +7,8 @@ import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.client.HttpClientErrorException;
 import org.springframework.web.client.ResourceAccessException;
+import ru.idp.exception.NotifyFailedException;
+import ru.idp.exception.ProductUnavailableException;
 
 @RestControllerAdvice
 public class GlobalExceptionHandler {

@@ -1,4 +1,4 @@
-package ru.idp;
+package ru.idp.client;
 
 import java.math.BigDecimal;
 

@@ -1,4 +1,8 @@
-package ru.idp;
+package ru.idp.web;
+
+import ru.idp.query.OrderQueryService;
+import ru.idp.query.OrderView;
+import ru.idp.saga.SagaLog;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
@@ -24,5 +28,10 @@ public class OrderQueryController {
     @GetMapping("/{id}")
     public ResponseEntity<OrderView> get(@PathVariable(name = "id") Long id) {
         return ResponseEntity.ok(orderQueryService.get(id));
+    }
+
+    @GetMapping("/{id}/saga-log")
+    public ResponseEntity<List<SagaLog>> sagaLog(@PathVariable(name = "id") Long id) {
+        return ResponseEntity.ok(orderQueryService.sagaLog(id));
     }
 }

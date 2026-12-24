@@ -1,4 +1,8 @@
-package ru.idp;
+package ru.idp.web;
+
+import ru.idp.command.CreateOrderRequest;
+import ru.idp.command.OrderCommandService;
+import ru.idp.domain.Order;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;

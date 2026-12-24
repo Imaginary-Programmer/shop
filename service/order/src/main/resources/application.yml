@@ -19,6 +19,11 @@ clients:
   notify:
     url: ${NOTIFY_SERVICE_URL:http://localhost:8083}
 
+saga:
+  recovery:
+    delay: 10000          # период фонового восстановления незавершённых саг, мс
+    min-age-seconds: 15   # не трогать записи младше этого возраста
+
 resilience4j:
   circuitbreaker:
     instances:
