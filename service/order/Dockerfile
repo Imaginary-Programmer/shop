@@ -5,6 +5,7 @@ COPY pom.xml .
 COPY service/order/pom.xml   service/order/pom.xml
 COPY service/notify/pom.xml  service/notify/pom.xml
 COPY service/product/pom.xml service/product/pom.xml
+COPY service/gateway/pom.xml service/gateway/pom.xml
 
 RUN mvn -q -B -pl service/order dependency:go-offline
 

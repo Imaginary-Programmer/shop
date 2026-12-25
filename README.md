@@ -55,3 +55,11 @@ docker run -d --rm --name ip-holder --network shop_default busybox:1.36 sleep 60
 docker compose up -d --no-build notify-service
 docker compose exec -T order-service getent hosts notify-service
 ```
+# 6 API Gateway
+Все через одно место
+```cmd
+curl.exe localhost:8082/api/orders
+curl.exe localhost:8080/api/orders
+curl.exe localhost:8081/api/products
+curl.exe localhost:8080/api/products
+```

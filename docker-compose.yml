@@ -6,7 +6,6 @@ services:
       POSTGRES_DB: product_db
       POSTGRES_USER: shop
       POSTGRES_PASSWORD: shop
-    ports: ["5433:5432"]
     volumes: [product-data:/var/lib/postgresql/data]
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U shop -d product_db"]
@@ -23,7 +22,6 @@ services:
       DB_URL: jdbc:postgresql://product-db:5432/product_db
       DB_USER: shop
       DB_PASSWORD: shop
-    ports: ["8081:8081"]
     depends_on:
       product-db:
         condition: service_healthy
@@ -36,7 +34,6 @@ services:
       POSTGRES_DB: order_db
       POSTGRES_USER: shop
       POSTGRES_PASSWORD: shop
-    ports: [ "5434:5432" ]
     volumes: [ order-data:/var/lib/postgresql/data ]
     healthcheck:
       test: [ "CMD-SHELL", "pg_isready -U shop -d order_db" ]
@@ -51,7 +48,6 @@ services:
       POSTGRES_DB: order_read_db
       POSTGRES_USER: shop
       POSTGRES_PASSWORD: shop
-    ports: [ "5436:5432" ]
     volumes: [ order-read-data:/var/lib/postgresql/data ]
     healthcheck:
       test: [ "CMD-SHELL", "pg_isready -U shop -d order_read_db" ]
@@ -71,7 +67,6 @@ services:
       READ_DB_URL: jdbc:postgresql://order-read-db:5432/order_read_db
       PRODUCT_SERVICE_URL: http://product-service:8081
       NOTIFY_SERVICE_URL: http://notify-service:8083
-    ports: [ "8082:8082" ]
     depends_on:
       order-db:
         condition: service_healthy
@@ -90,7 +85,6 @@ services:
       POSTGRES_DB: notify_db
       POSTGRES_USER: shop
       POSTGRES_PASSWORD: shop
-    ports: [ "5435:5432" ]
     volumes: [ notify-data:/var/lib/postgresql/data ]
     healthcheck:
       test: [ "CMD-SHELL", "pg_isready -U shop -d notify_db" ]
@@ -107,10 +101,28 @@ services:
       DB_URL: jdbc:postgresql://notify-db:5432/notify_db
       DB_USER: shop
       DB_PASSWORD: shop
-    ports: [ "8083:8083" ]
     depends_on:
       notify-db:
         condition: service_healthy
+    restart: unless-stopped
+
+  api-gateway:
+    container_name: api-gateway
+    build:
+      context: .
+      dockerfile: service/gateway/Dockerfile
+    environment:
+      PRODUCT_SERVICE_URL: http://product-service:8081
+      ORDER_SERVICE_URL: http://order-service:8082
+      NOTIFY_SERVICE_URL: http://notify-service:8083
+    ports: [ "8080:8080" ]
+    depends_on:
+      product-service:
+        condition: service_started
+      order-service:
+        condition: service_started
+      notify-service:
+        condition: service_started
     restart: unless-stopped
 
 volumes:
