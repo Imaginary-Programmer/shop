@@ -39,6 +39,7 @@
         <module>service/product</module>
         <module>service/notify</module>
         <module>service/gateway</module>
+        <module>service/eureka</module>
     </modules>
 
 

@@ -46,14 +46,18 @@ curl.exe localhost:8082/api/orders
 docker compose start order-db
 ```
 # 5 Service Discovery
-Реализуется и так встроенным DNS-сервером Docker Compose
+Eureka Server: http://localhost:8761  
+Все сервисы регистрируются в Eureka, API Gateway маршрутизирует запросы через `lb://`.
 ```cmd
-docker network inspect shop_default --format "{{range .Containers}}{{.Name}} {{.IPv4Address}}{{println}}{{end}}"
-docker compose exec -T order-service getent hosts notify-service
-docker compose rm -sf notify-service
-docker run -d --rm --name ip-holder --network shop_default busybox:1.36 sleep 600
-docker compose up -d --no-build notify-service
-docker compose exec -T order-service getent hosts notify-service
+docker compose up -d --build
+curl.exe localhost:8761
+docker compose up -d --scale order-service=2
+```
+Проверить несколько инстансов order через Gateway:
+```cmd
+echo {"productId":1,"quantity":2}>order.json
+curl.exe -s -X POST localhost:8080/api/orders -H "Content-Type: application/json" --data-binary "@order.json"
+curl.exe localhost:8080/api/orders
 ```
 # 6 API Gateway
 Все через одно место

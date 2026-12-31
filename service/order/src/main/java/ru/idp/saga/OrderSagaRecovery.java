@@ -1,5 +1,6 @@
 package ru.idp.saga;
 
+import net.javacrumbs.shedlock.spring.annotation.SchedulerLock;
 import ru.idp.domain.Order;
 import ru.idp.domain.OrderRepository;
 
@@ -32,12 +33,14 @@ public class OrderSagaRecovery {
     @Value("${saga.recovery.min-age-seconds:15}")
     private long minAgeSeconds;
 
+    @SchedulerLock(name = "orderSagaRecovery", lockAtMostFor = "5m")
     @EventListener(ApplicationReadyEvent.class)
     public void recoverOnStartup() {
         log.info("Восстановление незавершённых саг...");
         recover();
     }
 
+    @SchedulerLock(name = "orderSagaRecovery", lockAtMostFor = "5m")
     @Scheduled(fixedDelayString = "${saga.recovery.delay:10000}",
                initialDelayString = "${saga.recovery.delay:10000}")
     public void recoverScheduled() {
