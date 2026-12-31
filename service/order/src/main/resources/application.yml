@@ -8,15 +8,12 @@ spring:
     hibernate:
       ddl-auto: update
     open-in-view: false
+  mongodb:
+    uri: ${READ_DB_URI:mongodb://localhost:27017/order_read_db}
 
-# CQRS
 db:
   write:
     url: ${DB_URL:jdbc:postgresql://localhost:5434/order_db}
-    username: ${DB_USER:shop}
-    password: ${DB_PASSWORD:shop}
-  read:
-    url: ${READ_DB_URL:jdbc:postgresql://localhost:5436/order_read_db}
     username: ${DB_USER:shop}
     password: ${DB_PASSWORD:shop}
 

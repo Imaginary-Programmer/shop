@@ -3,13 +3,9 @@ package ru.idp.query;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.beans.factory.annotation.Qualifier;
-import org.springframework.jdbc.core.simple.JdbcClient;
 import org.springframework.stereotype.Component;
 import ru.idp.domain.Order;
 import ru.idp.saga.SagaSteps;
-
-import java.sql.Types;
 
 /**
  * Синхронизатор
@@ -19,31 +15,20 @@ public class OrderViewProjector {
 
     private static final Logger log = LoggerFactory.getLogger(OrderViewProjector.class);
 
-    private static final String UPSERT = """
-            insert into orders_view (id, product_id, product_name, quantity, total_price, status, created_at)
-            values (:id, :productId, :productName, :quantity, :totalPrice, :status, :createdAt)
-            on conflict (id) do update
-                set product_name = excluded.product_name,
-                    quantity     = excluded.quantity,
-                    total_price  = excluded.total_price,
-                    status       = excluded.status
-            """;
-
     @Autowired
-    @Qualifier("readJdbcClient")
-    private JdbcClient readJdbcClient;
+    private OrderViewRepository orderViewRepository;
 
     public void project(Order order, String sagaStep) {
         try {
-            readJdbcClient.sql(UPSERT)
-                    .param("id", order.getId())
-                    .param("productId", order.getProductId())
-                    .param("productName", order.getProductName(), Types.VARCHAR)
-                    .param("quantity", order.getQuantity())
-                    .param("totalPrice", order.getTotalPrice(), Types.NUMERIC)
-                    .param("status", toViewStatus(sagaStep))
-                    .param("createdAt", order.getCreatedAt())
-                    .update();
+            orderViewRepository.save(new OrderView(
+                    order.getId(),
+                    order.getProductId(),
+                    order.getProductName(),
+                    order.getQuantity(),
+                    order.getTotalPrice(),
+                    toViewStatus(sagaStep),
+                    order.getCreatedAt()
+            ));
         } catch (RuntimeException ex) {
             log.error("Не удалось обновить read-модель по заказу {}: {}", order.getId(), ex.getMessage());
         }

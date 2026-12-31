@@ -43,14 +43,10 @@ services:
 
   order-read-db:
     container_name: order-read-db
-    image: postgres:16
-    environment:
-      POSTGRES_DB: order_read_db
-      POSTGRES_USER: shop
-      POSTGRES_PASSWORD: shop
-    volumes: [ order-read-data:/var/lib/postgresql/data ]
+    image: mongo:8
+    volumes: [ order-read-data:/data/db ]
     healthcheck:
-      test: [ "CMD-SHELL", "pg_isready -U shop -d order_read_db" ]
+      test: [ "CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok" ]
       interval: 5s
       timeout: 3s
       retries: 10
@@ -64,7 +60,7 @@ services:
       DB_URL: jdbc:postgresql://order-db:5432/order_db
       DB_USER: shop
       DB_PASSWORD: shop
-      READ_DB_URL: jdbc:postgresql://order-read-db:5432/order_read_db
+      READ_DB_URI: mongodb://order-read-db:27017/order_read_db
       PRODUCT_SERVICE_URL: http://product-service:8081
       NOTIFY_SERVICE_URL: http://notify-service:8083
     depends_on:
